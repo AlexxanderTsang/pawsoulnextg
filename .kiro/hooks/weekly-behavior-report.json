@@ -1,0 +1,13 @@
+{
+  "name": "Weekly Goal Achievement Report",
+  "description": "Generate weekly reports focused on goal achievement progress with percentage scores",
+  "trigger": {
+    "type": "schedule",
+    "schedule": "weekly"
+  },
+  "action": {
+    "type": "message",
+    "message": "Generate weekly goal achievement report for all pets:\n\n1. Calculate overall goal achievement score (0-100%) based on target vs. actual performance\n2. Analyze progress for each specific goal: daily steps, calorie intake, hydration, glucose stability\n3. Calculate individual goal percentages (target vs. achieved)\n4. Identify goals that are on track, exceeded, or need attention\n5. Update overall wellness score incorporating goal achievement patterns\n6. Generate specific recommendations for improving goal performance\n7. Prepare goal progress visualizations for the mobile app\n8. Celebrate achieved milestones and suggest adjustments for missed targets\n\nFocus on actionable guidance to help pet owners improve their pet's goal achievement."
+  },
+  "enabled": true
+}

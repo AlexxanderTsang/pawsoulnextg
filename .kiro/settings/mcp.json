@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "glucose-analysis": {
+      "command": "uvx",
+      "args": ["glucose-intelligence-mcp@latest"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": []
+    },
+    "contextual-ai": {
+      "command": "uvx",
+      "args": ["contextual-guidance-mcp@latest"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": []
+    },
+    "admin-analytics": {
+      "command": "uvx",
+      "args": ["admin-analytics-mcp@latest"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": []
+    },
+    "user-engagement": {
+      "command": "uvx",
+      "args": ["engagement-tracking-mcp@latest"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

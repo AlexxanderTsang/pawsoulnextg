@@ -1,0 +1,13 @@
+{
+  "name": "Admin System Monitoring",
+  "description": "Monitor system health, user engagement, and generate administrative alerts",
+  "trigger": {
+    "type": "schedule",
+    "schedule": "hourly"
+  },
+  "action": {
+    "type": "message",
+    "message": "Perform comprehensive system monitoring and admin analytics:\n\n1. Collect system health metrics (API response times, error rates, hardware connectivity)\n2. Aggregate user engagement data (daily active users, glucose test frequency, feature usage)\n3. Monitor hardware performance (device connectivity rates, conversion success rates)\n4. Check for system anomalies or performance degradation\n5. Generate administrative alerts for critical issues\n6. Update admin dashboard with real-time metrics\n7. Log all monitoring activities with detailed timestamps\n8. Prepare summary reports for admin review\n\nFocus on proactive system maintenance and early issue detection."
+  },
+  "enabled": true
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Glucose Trend Analysis",
+  "description": "Analyze glucose patterns and update personal baselines with behavioral correlation",
+  "trigger": {
+    "type": "message",
+    "pattern": "glucose test processed|glucose journal created|behavioral context updated"
+  },
+  "action": {
+    "type": "message",
+    "message": "Perform glucose trend analysis and baseline updates:\n\n1. Update personal glucose baseline with new test result\n2. Analyze glucose patterns over time (daily, weekly, monthly)\n3. Correlate glucose changes with behavioral observations\n4. Identify significant deviations and potential causes\n5. Generate trend insights for weekly reports\n6. Update goal achievement progress based on glucose targets\n7. Prepare data for health trend visualizations\n\nEnsure all analysis maintains focus on actionable insights and personal baselines rather than population averages."
+  },
+  "enabled": true
+}

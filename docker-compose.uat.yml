@@ -1,0 +1,50 @@
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: pawsoul-mqtt-uat
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./deploy/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./deploy/mosquitto/password.txt:/mosquitto/config/password.txt:ro
+      - mqtt_data:/mosquitto/data
+      - mqtt_log:/mosquitto/log
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pawsoul-api-uat
+    restart: unless-stopped
+    depends_on:
+      - mqtt
+    env_file:
+      - ./backend/.env.uat
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend/data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3001/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        VITE_API_BASE_URL: /api
+    container_name: pawsoul-web-uat
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  mqtt_data:
+  mqtt_log:

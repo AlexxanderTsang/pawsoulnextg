@@ -1,0 +1,9 @@
+{
+  "name": "PawSoul",
+  "description": "A comprehensive pet health tracking application featuring biomarker scanning, journal logging, and health insights.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

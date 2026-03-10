@@ -1,0 +1,13 @@
+{
+  "name": "Goal Achievement Tracker",
+  "description": "Monitor and update goal achievement progress based on integrated biomarker and behavioral analysis",
+  "trigger": {
+    "type": "message",
+    "pattern": "integrated analysis complete|health analysis processed"
+  },
+  "action": {
+    "type": "message",
+    "message": "Update goal achievement tracking based on the latest integrated health analysis. For each active goal:\n\n1. Evaluate progress indicators from both biomarker data and behavioral observations\n2. Calculate achievement percentages using comprehensive health metrics\n3. Identify goals that are on track, at risk, or achieved using both data types\n4. Generate progress notifications for significant milestones\n5. Suggest goal adjustments based on integrated health patterns\n6. Correlate biomarker improvements with behavioral goal progress\n\nFocus on positive reinforcement and achievable next steps using both objective and subjective data."
+  },
+  "enabled": true
+}

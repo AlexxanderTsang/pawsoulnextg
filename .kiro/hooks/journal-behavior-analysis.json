@@ -1,0 +1,13 @@
+{
+  "name": "Hardware Voltage Processing",
+  "description": "Process voltage readings from glucose testing hardware and convert to meaningful glucose levels",
+  "trigger": {
+    "type": "message",
+    "pattern": "voltage reading received|hardware data|MQTT message|bluetooth data"
+  },
+  "action": {
+    "type": "message",
+    "message": "Process voltage reading from glucose testing hardware:\n\n1. Receive voltage reading (mV) from mobile app via MQTT/Bluetooth\n2. Validate voltage reading against expected ranges and device specifications\n3. Apply device-specific calibration factors (slope, intercept, temperature correction)\n4. Convert raw voltage to glucose level (mg/dL) using validated algorithms\n5. Validate converted glucose level against physiological ranges\n6. Send converted glucose level back to mobile app for display\n7. Create journal entry with converted glucose value and original voltage\n8. Trigger AI interpretation and wellness score update workflows\n\nHandle conversion errors gracefully and provide specific recovery instructions to the mobile app."
+  },
+  "enabled": true
+}
