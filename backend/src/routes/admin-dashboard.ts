@@ -205,7 +205,6 @@ export function createAdminDashboardRoutes(adminDashboardService: AdminDashboard
           name: req.body.name,
           breed: req.body.breed,
           birthDate: req.body.birthDate ? new Date(req.body.birthDate) : undefined,
-          gender: req.body.gender,
           type: req.body.type,
           profileImage: req.body.profileImage
         };

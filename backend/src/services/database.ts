@@ -92,7 +92,6 @@ export class DatabaseService {
         name TEXT NOT NULL,
         breed TEXT,
         birth_date TEXT,
-        gender TEXT CHECK(gender IN ('male', 'female', 'unknown')) DEFAULT 'unknown',
         type TEXT CHECK(type IN ('dog', 'cat')) NOT NULL,
         profile_image TEXT,
         created_at TEXT NOT NULL,
@@ -100,8 +99,6 @@ export class DatabaseService {
         FOREIGN KEY (user_id) REFERENCES users (id)
       )
     `);
-
-    await this.ensurePetsGenderColumn();
 
     // Device status table
     await this.db.exec(`
@@ -561,18 +558,6 @@ export class DatabaseService {
     `);
 
     console.log('Database tables initialized successfully');
-  }
-
-  private async ensurePetsGenderColumn(): Promise<void> {
-    if (!this.db) throw new Error('Database not initialized');
-
-    const columns = await this.db.all<{ name: string }>(`PRAGMA table_info(pets)`);
-    const hasGender = columns.some((column) => column.name === 'gender');
-    if (!hasGender) {
-      await this.db.exec(
-        `ALTER TABLE pets ADD COLUMN gender TEXT CHECK(gender IN ('male', 'female', 'unknown')) DEFAULT 'unknown'`
-      );
-    }
   }
 
   // Generic query methods

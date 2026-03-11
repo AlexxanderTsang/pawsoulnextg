@@ -43,7 +43,6 @@ export interface PetDataSummary {
   id: string;
   name: string;
   breed: string;
-  gender?: 'male' | 'female' | 'unknown' | null;
   type: 'dog' | 'cat';
   userId: string;
   ownerEmail: string;
@@ -216,7 +215,6 @@ export class AdminDashboardService {
         p.id,
         p.name,
         p.breed,
-        p.gender,
         p.type,
         p.user_id,
         u.email as owner_email,
@@ -226,7 +224,7 @@ export class AdminDashboardService {
       FROM pets p
       JOIN users u ON p.user_id = u.id
       LEFT JOIN glucose_test_results g ON p.id = g.pet_id
-      GROUP BY p.id, p.name, p.breed, p.gender, p.type, p.user_id, u.email, p.created_at
+      GROUP BY p.id, p.name, p.breed, p.type, p.user_id, u.email, p.created_at
       ORDER BY p.created_at DESC
       LIMIT ? OFFSET ?
     `, [limit, offset]);
@@ -235,7 +233,6 @@ export class AdminDashboardService {
       id: row.id,
       name: row.name,
       breed: row.breed || '',
-      gender: row.gender ?? null,
       type: row.type as 'dog' | 'cat',
       userId: row.user_id,
       ownerEmail: row.owner_email,
@@ -269,7 +266,6 @@ export class AdminDashboardService {
       name: pet.name,
       breed: pet.breed,
       birthDate: pet.birth_date ? new Date(pet.birth_date) : null,
-      gender: pet.gender ?? null,
       type: pet.type,
       userId: pet.user_id,
       ownerEmail: pet.owner_email,
@@ -287,7 +283,6 @@ export class AdminDashboardService {
     name?: string;
     breed?: string;
     birthDate?: Date;
-    gender?: 'male' | 'female' | 'unknown' | null;
     type?: 'dog' | 'cat';
     profileImage?: string;
   }, adminId?: string): Promise<void> {
@@ -305,10 +300,6 @@ export class AdminDashboardService {
     if (updates.birthDate !== undefined) {
       fields.push('birth_date = ?');
       values.push(updates.birthDate.toISOString());
-    }
-    if (updates.gender !== undefined) {
-      fields.push('gender = ?');
-      values.push(updates.gender);
     }
     if (updates.type !== undefined) {
       fields.push('type = ?');

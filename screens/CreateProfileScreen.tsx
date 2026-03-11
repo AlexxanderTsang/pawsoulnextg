@@ -46,7 +46,6 @@ export const CreateProfileScreen: React.FC<Props> = ({
   // Form Fields
   const [name, setName] = useState('');
   const [breed, setBreed] = useState('');
-  const [gender, setGender] = useState<'Male' | 'Female' | 'Unknown'>('Unknown');
   const [age, setAge] = useState('');
   const [weight, setWeight] = useState('');
 
@@ -57,7 +56,6 @@ export const CreateProfileScreen: React.FC<Props> = ({
       setPetType(existingPet.type);
       setName(existingPet.name);
       setBreed(existingPet.breed);
-      setGender(existingPet.gender || 'Unknown');
       // Clean up string formatted data for inputs
       setAge(existingPet.age?.replace(/\D/g, '') || '');
       setWeight(existingPet.weight?.replace('kg', '') || '');
@@ -113,7 +111,6 @@ export const CreateProfileScreen: React.FC<Props> = ({
     const payload = {
       name: trimmedName,
       breed,
-      gender,
       type: petType,
       age,
       image: imagePreview || undefined
@@ -249,39 +246,6 @@ export const CreateProfileScreen: React.FC<Props> = ({
               className="w-full h-14 bg-gray-50 rounded-2xl px-5 text-base text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-gray-400"
             />
             <Icon name="expand_more" className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400" />
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <label className="text-xs font-bold text-gray-700 uppercase tracking-wide ml-1">Gender</label>
-          <div className="bg-gray-50 p-1.5 rounded-2xl grid grid-cols-3 gap-1">
-            <button
-              type="button"
-              onClick={() => setGender('Male')}
-              className={`h-12 rounded-xl font-bold text-sm transition-colors ${
-                gender === 'Male' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-400'
-              }`}
-            >
-              Male
-            </button>
-            <button
-              type="button"
-              onClick={() => setGender('Female')}
-              className={`h-12 rounded-xl font-bold text-sm transition-colors ${
-                gender === 'Female' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-400'
-              }`}
-            >
-              Female
-            </button>
-            <button
-              type="button"
-              onClick={() => setGender('Unknown')}
-              className={`h-12 rounded-xl font-bold text-sm transition-colors ${
-                gender === 'Unknown' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-400'
-              }`}
-            >
-              Unknown
-            </button>
           </div>
         </div>
 

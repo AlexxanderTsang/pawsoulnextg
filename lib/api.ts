@@ -18,7 +18,6 @@ interface ApiPet {
   name: string;
   breed: string | null;
   birthDate: string | null;
-  gender: 'male' | 'female' | 'unknown' | null;
   type: 'dog' | 'cat';
   profileImage: string | null;
   createdAt: string;
@@ -28,7 +27,6 @@ interface ApiPet {
 export interface PetUpsertInput {
   name: string;
   breed?: string;
-  gender?: 'Male' | 'Female' | 'Unknown';
   type: 'Dog' | 'Cat';
   age?: string;
   image?: string;
@@ -176,22 +174,6 @@ function approximateBirthDateFromAge(age?: string): string | undefined {
   return birthDate.toISOString();
 }
 
-function mapApiGenderToUi(gender: ApiPet['gender']): Pet['gender'] | undefined {
-  if (!gender) {
-    return undefined;
-  }
-  if (gender === 'male') return 'Male';
-  if (gender === 'female') return 'Female';
-  return 'Unknown';
-}
-
-function mapUiGenderToApi(gender?: PetUpsertInput['gender']): ApiPet['gender'] {
-  if (!gender) {
-    return null;
-  }
-  return gender.toLowerCase() as ApiPet['gender'];
-}
-
 function mapApiPetToUi(pet: ApiPet): Pet {
   return {
     id: pet.id,
@@ -199,7 +181,6 @@ function mapApiPetToUi(pet: ApiPet): Pet {
     breed: pet.breed || undefined,
     age: ageFromBirthDate(pet.birthDate),
     image: pet.profileImage || undefined,
-    gender: mapApiGenderToUi(pet.gender),
     status: petStatusFromApiPet(pet),
     type: pet.type === 'dog' ? 'Dog' : 'Cat',
     birthDate: pet.birthDate || undefined,
@@ -212,7 +193,6 @@ function mapUiInputToApi(input: PetUpsertInput): Record<string, unknown> {
   return {
     name: input.name.trim(),
     breed: input.breed?.trim() || null,
-    gender: mapUiGenderToApi(input.gender),
     type: input.type.toLowerCase(),
     birthDate: approximateBirthDateFromAge(input.age),
     profileImage: input.image || null

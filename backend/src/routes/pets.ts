@@ -9,7 +9,6 @@ import { authMiddleware } from '@/middleware/auth';
 import { petAuthorizationMiddleware } from '@/middleware/pet-authorization';
 
 type PetType = 'dog' | 'cat';
-type PetGender = 'male' | 'female' | 'unknown';
 
 interface PetRow {
   id: string;
@@ -17,7 +16,6 @@ interface PetRow {
   name: string;
   breed: string | null;
   birth_date: string | null;
-  gender: PetGender | null;
   type: PetType;
   profile_image: string | null;
   created_at: string;
@@ -31,7 +29,6 @@ function toPetResponse(row: PetRow) {
     name: row.name,
     breed: row.breed,
     birthDate: row.birth_date,
-    gender: row.gender,
     type: row.type,
     profileImage: row.profile_image,
     createdAt: row.created_at,
@@ -46,19 +43,6 @@ function normalizePetType(type: unknown): PetType | null {
 
   const normalized = type.trim().toLowerCase();
   if (normalized === 'dog' || normalized === 'cat') {
-    return normalized;
-  }
-
-  return null;
-}
-
-function normalizePetGender(value: unknown): PetGender | null {
-  if (typeof value !== 'string') {
-    return null;
-  }
-
-  const normalized = value.trim().toLowerCase();
-  if (normalized === 'male' || normalized === 'female' || normalized === 'unknown') {
     return normalized;
   }
 
@@ -90,7 +74,7 @@ export function createPetRoutes(db: DatabaseService): Router {
 
       const rows = await db.all(
         `
-          SELECT id, user_id, name, breed, birth_date, gender, type, profile_image, created_at, updated_at
+          SELECT id, user_id, name, breed, birth_date, type, profile_image, created_at, updated_at
           FROM pets
           WHERE user_id = ?
           ORDER BY created_at DESC
@@ -123,22 +107,6 @@ export function createPetRoutes(db: DatabaseService): Router {
       const breed = typeof req.body.breed === 'string' && req.body.breed.trim().length > 0
         ? req.body.breed.trim()
         : null;
-      const genderProvided = Object.prototype.hasOwnProperty.call(req.body, 'gender');
-      let gender: PetGender = 'unknown';
-      if (genderProvided) {
-        if (req.body.gender === null || req.body.gender === '') {
-          gender = 'unknown';
-        } else {
-          const normalizedGender = normalizePetGender(req.body.gender);
-          if (!normalizedGender) {
-            return res.status(400).json({
-              success: false,
-              error: 'Pet gender must be male, female, or unknown'
-            });
-          }
-          gender = normalizedGender;
-        }
-      }
       const profileImage = typeof req.body.profileImage === 'string' && req.body.profileImage.trim().length > 0
         ? req.body.profileImage.trim()
         : null;
@@ -177,15 +145,15 @@ export function createPetRoutes(db: DatabaseService): Router {
 
       await db.run(
         `
-          INSERT INTO pets (id, user_id, name, breed, birth_date, gender, type, profile_image, created_at, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          INSERT INTO pets (id, user_id, name, breed, birth_date, type, profile_image, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         `,
-        [petId, req.user.userId, name, breed, birthDate, gender, type, profileImage, now, now]
+        [petId, req.user.userId, name, breed, birthDate, type, profileImage, now, now]
       );
 
       const created = await db.get(
         `
-          SELECT id, user_id, name, breed, birth_date, gender, type, profile_image, created_at, updated_at
+          SELECT id, user_id, name, breed, birth_date, type, profile_image, created_at, updated_at
           FROM pets
           WHERE id = ?
         `,
@@ -210,7 +178,7 @@ export function createPetRoutes(db: DatabaseService): Router {
     try {
       const row = await db.get(
         `
-          SELECT id, user_id, name, breed, birth_date, gender, type, profile_image, created_at, updated_at
+          SELECT id, user_id, name, breed, birth_date, type, profile_image, created_at, updated_at
           FROM pets
           WHERE id = ?
         `,
@@ -277,23 +245,6 @@ export function createPetRoutes(db: DatabaseService): Router {
         }
       }
 
-      if (Object.prototype.hasOwnProperty.call(req.body, 'gender')) {
-        if (req.body.gender === null || req.body.gender === '') {
-          updates.push('gender = ?');
-          params.push(null);
-        } else {
-          const gender = normalizePetGender(req.body.gender);
-          if (!gender) {
-            return res.status(400).json({
-              success: false,
-              error: 'Pet gender must be male, female, or unknown'
-            });
-          }
-          updates.push('gender = ?');
-          params.push(gender);
-        }
-      }
-
       if (Object.prototype.hasOwnProperty.call(req.body, 'type')) {
         const type = normalizePetType(req.body.type);
         if (!type) {
@@ -338,7 +289,7 @@ export function createPetRoutes(db: DatabaseService): Router {
 
       const updated = await db.get(
         `
-          SELECT id, user_id, name, breed, birth_date, gender, type, profile_image, created_at, updated_at
+          SELECT id, user_id, name, breed, birth_date, type, profile_image, created_at, updated_at
           FROM pets
           WHERE id = ?
         `,

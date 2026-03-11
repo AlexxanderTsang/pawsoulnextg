@@ -25,7 +25,6 @@ export interface Pet {
   age?: string;
   weight?: string;
   image?: string;
-  gender?: 'Male' | 'Female' | 'Unknown';
   status: 'Healthy' | 'Scan Due' | 'Vax Due';
   type: 'Dog' | 'Cat';
   birthDate?: string;
