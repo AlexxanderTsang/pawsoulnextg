@@ -27,6 +27,7 @@ export interface Pet {
   image?: string;
   status: 'Healthy' | 'Scan Due' | 'Vax Due';
   type: 'Dog' | 'Cat';
+  sex?: 'Male' | 'Female';
   birthDate?: string;
   createdAt?: string;
   updatedAt?: string;

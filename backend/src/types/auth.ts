@@ -17,6 +17,7 @@ export interface Pet {
   breed: string;
   birthDate: Date;
   type: 'dog' | 'cat';
+  sex: 'male' | 'female';
   profileImage?: string;
   createdAt: Date;
 }

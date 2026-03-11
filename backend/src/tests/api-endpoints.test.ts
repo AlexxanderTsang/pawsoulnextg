@@ -35,6 +35,7 @@ describe('Hardware Communication API Endpoints', () => {
       .send({
         name: 'Test Pet',
         type: 'dog',
+        sex: 'male',
         breed: 'Mixed'
       });
 

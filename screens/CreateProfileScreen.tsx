@@ -39,6 +39,7 @@ export const CreateProfileScreen: React.FC<Props> = ({
   const existingPet = isEditing ? pets.find(p => p.id === editingPetId) : null;
 
   const [petType, setPetType] = useState<'Dog' | 'Cat'>('Dog');
+  const [petSex, setPetSex] = useState<'Male' | 'Female'>('Male');
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -54,6 +55,7 @@ export const CreateProfileScreen: React.FC<Props> = ({
   useEffect(() => {
     if (existingPet) {
       setPetType(existingPet.type);
+      setPetSex(existingPet.sex || 'Male');
       setName(existingPet.name);
       setBreed(existingPet.breed);
       // Clean up string formatted data for inputs
@@ -112,6 +114,7 @@ export const CreateProfileScreen: React.FC<Props> = ({
       name: trimmedName,
       breed,
       type: petType,
+      sex: petSex,
       age,
       image: imagePreview || undefined
     } as const;
@@ -221,6 +224,29 @@ export const CreateProfileScreen: React.FC<Props> = ({
           >
             <CatIcon className={`w-6 h-6 -mt-1 ${petType === 'Cat' ? 'text-primary' : 'text-gray-400'}`} />
             Cat
+          </button>
+        </div>
+
+        {/* Sex/Gender Toggle */}
+        <div className="bg-gray-50 p-1.5 rounded-2xl flex relative">
+          <div 
+             className={`absolute top-1.5 bottom-1.5 w-[calc(50%-6px)] bg-white rounded-xl shadow-sm transition-all duration-300 ease-spring ${petSex === 'Male' ? 'left-1.5' : 'left-[calc(50%+3px)]'}`}
+          ></div>
+          <button 
+            type="button"
+            onClick={() => setPetSex('Male')}
+            className={`flex-1 relative z-10 flex items-center justify-center gap-2 h-12 rounded-xl font-bold text-sm transition-colors ${petSex === 'Male' ? 'text-gray-900' : 'text-gray-400'}`}
+          >
+            <Icon name="male" className={`${petSex === 'Male' ? 'text-primary' : 'text-gray-400'}`} />
+            Male
+          </button>
+          <button 
+            type="button"
+            onClick={() => setPetSex('Female')}
+            className={`flex-1 relative z-10 flex items-center justify-center gap-2 h-12 rounded-xl font-bold text-sm transition-colors ${petSex === 'Female' ? 'text-gray-900' : 'text-gray-400'}`}
+          >
+            <Icon name="female" className={`${petSex === 'Female' ? 'text-primary' : 'text-gray-400'}`} />
+            Female
           </button>
         </div>
 

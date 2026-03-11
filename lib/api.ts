@@ -19,6 +19,7 @@ interface ApiPet {
   breed: string | null;
   birthDate: string | null;
   type: 'dog' | 'cat';
+  sex: 'male' | 'female';
   profileImage: string | null;
   createdAt: string;
   updatedAt?: string | null;
@@ -28,6 +29,7 @@ export interface PetUpsertInput {
   name: string;
   breed?: string;
   type: 'Dog' | 'Cat';
+  sex: 'Male' | 'Female';
   age?: string;
   image?: string;
 }
@@ -183,6 +185,7 @@ function mapApiPetToUi(pet: ApiPet): Pet {
     image: pet.profileImage || undefined,
     status: petStatusFromApiPet(pet),
     type: pet.type === 'dog' ? 'Dog' : 'Cat',
+    sex: pet.sex === 'male' ? 'Male' : 'Female',
     birthDate: pet.birthDate || undefined,
     createdAt: pet.createdAt,
     updatedAt: pet.updatedAt || undefined
@@ -194,6 +197,7 @@ function mapUiInputToApi(input: PetUpsertInput): Record<string, unknown> {
     name: input.name.trim(),
     breed: input.breed?.trim() || null,
     type: input.type.toLowerCase(),
+    sex: input.sex.toLowerCase(),
     birthDate: approximateBirthDateFromAge(input.age),
     profileImage: input.image || null
   };

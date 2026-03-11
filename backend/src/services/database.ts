@@ -29,6 +29,58 @@ export class DatabaseService {
     });
     
     await this.initializeTables();
+    await this.runMigrations();
+  }
+
+  private async runMigrations(): Promise<void> {
+    if (!this.db) throw new Error('Database not initialized');
+
+    // Migration: Add sex column to pets table if it doesn't exist
+    try {
+      const tableInfo = await this.db.all(`PRAGMA table_info(pets)`);
+      const hasSexColumn = tableInfo.some((col: any) => col.name === 'sex');
+      
+      if (!hasSexColumn) {
+        console.log('Running migration: Adding sex column to pets table');
+        // SQLite doesn't support adding columns with CHECK constraints directly
+        // We need to recreate the table
+        await this.db.exec(`
+          BEGIN TRANSACTION;
+          
+          -- Create new pets table with sex column
+          CREATE TABLE pets_new (
+            id TEXT PRIMARY KEY,
+            user_id TEXT NOT NULL,
+            name TEXT NOT NULL,
+            breed TEXT,
+            birth_date TEXT,
+            type TEXT CHECK(type IN ('dog', 'cat')) NOT NULL,
+            sex TEXT CHECK(sex IN ('male', 'female')) NOT NULL DEFAULT 'male',
+            profile_image TEXT,
+            created_at TEXT NOT NULL,
+            updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (user_id) REFERENCES users (id)
+          );
+          
+          -- Copy data from old table (set default sex to 'male' for existing pets)
+          INSERT INTO pets_new (id, user_id, name, breed, birth_date, type, sex, profile_image, created_at, updated_at)
+          SELECT id, user_id, name, breed, birth_date, type, 'male', profile_image, created_at, updated_at
+          FROM pets;
+          
+          -- Drop old table
+          DROP TABLE pets;
+          
+          -- Rename new table
+          ALTER TABLE pets_new RENAME TO pets;
+          
+          COMMIT;
+        `);
+        console.log('Migration completed: sex column added to pets table');
+      }
+    } catch (error) {
+      console.error('Migration error:', error);
+      throw error;
+    }
   }
 
   private async initializeTables(): Promise<void> {
@@ -93,6 +145,7 @@ export class DatabaseService {
         breed TEXT,
         birth_date TEXT,
         type TEXT CHECK(type IN ('dog', 'cat')) NOT NULL,
+        sex TEXT CHECK(sex IN ('male', 'female')) NOT NULL,
         profile_image TEXT,
         created_at TEXT NOT NULL,
         updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
